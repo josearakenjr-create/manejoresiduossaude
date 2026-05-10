@@ -1,0 +1,1380 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RSS Hospitalar — Resíduos de Saúde</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --teal: #00897B;
+    --teal-light: #4DB6AC;
+    --teal-dark: #00574B;
+    --cyan: #00BCD4;
+    --white: #FAFCFC;
+    --gray-light: #EEF4F4;
+    --gray-mid: #B0C4C4;
+    --gray-dark: #2E3B3B;
+    --red: #E53935;
+    --yellow: #FDD835;
+    --orange: #FB8C00;
+    --purple: #8E24AA;
+    --white-waste: #ECEFF1;
+    --black-waste: #263238;
+    --green-waste: #388E3C;
+    --blue-group: #1565C0;
+    --accent: #F4F9F9;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Sora', sans-serif;
+    background: var(--white);
+    color: var(--gray-dark);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ===== HOME ===== */
+  #home {
+    min-height: 100vh;
+    background: linear-gradient(160deg, #00574B 0%, #00897B 45%, #00BCD4 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  #home::before {
+    content: '';
+    position: absolute;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    border: 80px solid rgba(255,255,255,0.06);
+    top: -200px; right: -200px;
+  }
+  #home::after {
+    content: '';
+    position: absolute;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    border: 60px solid rgba(255,255,255,0.05);
+    bottom: -150px; left: -150px;
+  }
+
+  .home-badge {
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    color: #fff;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 6px 18px;
+    border-radius: 20px;
+    margin-bottom: 1.5rem;
+  }
+
+  .home-logo {
+    width: 90px; height: 90px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1.5rem;
+    border: 2px solid rgba(255,255,255,0.3);
+    backdrop-filter: blur(10px);
+  }
+
+  .home-logo svg { width: 52px; height: 52px; }
+
+  .home-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2.4rem, 7vw, 4rem);
+    color: #fff;
+    text-align: center;
+    line-height: 1.1;
+    margin-bottom: 0.8rem;
+    max-width: 600px;
+  }
+
+  .home-title em {
+    font-style: italic;
+    color: #A7FFEB;
+  }
+
+  .home-subtitle {
+    color: rgba(255,255,255,0.8);
+    font-size: 1rem;
+    text-align: center;
+    max-width: 460px;
+    line-height: 1.6;
+    margin-bottom: 3rem;
+    font-weight: 300;
+  }
+
+  .home-cards {
+    display: flex;
+    gap: 1.2rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+    max-width: 700px;
+    position: relative; z-index: 1;
+  }
+
+  .home-card {
+    background: rgba(255,255,255,0.12);
+    border: 1.5px solid rgba(255,255,255,0.25);
+    border-radius: 24px;
+    padding: 2rem 1.8rem;
+    flex: 1;
+    min-width: 220px;
+    max-width: 300px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(12px);
+    text-align: center;
+    color: #fff;
+    text-decoration: none;
+    display: flex; flex-direction: column; align-items: center; gap: 1rem;
+  }
+
+  .home-card:hover, .home-card:active {
+    background: rgba(255,255,255,0.22);
+    transform: translateY(-4px);
+    box-shadow: 0 16px 40px rgba(0,0,0,0.2);
+    border-color: rgba(255,255,255,0.5);
+  }
+
+  .home-card-icon {
+    width: 64px; height: 64px;
+    border-radius: 18px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2rem;
+  }
+
+  .home-card:nth-child(1) .home-card-icon { background: rgba(167,255,235,0.2); }
+  .home-card:nth-child(2) .home-card-icon { background: rgba(255,245,157,0.2); }
+
+  .home-card-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .home-card-desc {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.7);
+    line-height: 1.5;
+    font-weight: 300;
+  }
+
+  .home-card-arrow {
+    margin-top: 0.5rem;
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+  }
+
+  .home-card:hover .home-card-arrow {
+    background: rgba(255,255,255,0.4);
+    transform: translateX(4px);
+  }
+
+  /* ===== PAGES ===== */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* ===== NAV ===== */
+  .page-nav {
+    background: var(--teal-dark);
+    padding: 1rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    position: sticky; top: 0; z-index: 100;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.2);
+  }
+
+  .back-btn {
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.25);
+    color: #fff;
+    padding: 8px 16px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-family: 'Sora', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    transition: all 0.2s;
+    display: flex; align-items: center; gap: 6px;
+  }
+
+  .back-btn:hover { background: rgba(255,255,255,0.25); }
+
+  .nav-title {
+    color: #fff;
+    font-weight: 700;
+    font-size: 1rem;
+  }
+
+  /* ===== CARTILHA ===== */
+  .cartilha-hero {
+    background: linear-gradient(135deg, var(--teal-dark) 0%, var(--teal) 60%, var(--cyan) 100%);
+    padding: 3rem 1.5rem;
+    text-align: center;
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cartilha-hero::after {
+    content: '🏥';
+    position: absolute;
+    font-size: 12rem;
+    opacity: 0.05;
+    bottom: -2rem; right: -2rem;
+  }
+
+  .cartilha-hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(1.8rem, 5vw, 3rem);
+    margin-bottom: 0.8rem;
+  }
+
+  .cartilha-hero p {
+    font-size: 0.95rem;
+    opacity: 0.85;
+    max-width: 500px;
+    margin: 0 auto;
+    font-weight: 300;
+    line-height: 1.6;
+  }
+
+  .section {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem;
+  }
+
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.8rem;
+    color: var(--teal-dark);
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .section-title span { font-size: 1.8rem; }
+
+  .section-lead {
+    color: #546E6E;
+    font-size: 0.95rem;
+    line-height: 1.7;
+    margin-bottom: 2rem;
+    font-weight: 300;
+  }
+
+  /* ===== O QUE SÃO RSS ===== */
+  .intro-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .intro-card {
+    background: var(--gray-light);
+    border-radius: 18px;
+    padding: 1.5rem;
+    border-left: 4px solid var(--teal);
+    transition: all 0.2s;
+  }
+
+  .intro-card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,137,123,0.1); }
+
+  .intro-card-icon { font-size: 2rem; margin-bottom: 0.7rem; }
+  .intro-card h3 { font-size: 0.95rem; font-weight: 700; color: var(--teal-dark); margin-bottom: 0.4rem; }
+  .intro-card p { font-size: 0.82rem; color: #546E6E; line-height: 1.5; }
+
+  .info-box {
+    background: linear-gradient(135deg, #E0F2F1 0%, #E0F7FA 100%);
+    border: 1px solid #B2DFDB;
+    border-radius: 16px;
+    padding: 1.5rem;
+    margin: 1.5rem 0;
+    display: flex; gap: 1rem; align-items: flex-start;
+  }
+
+  .info-box-icon { font-size: 1.8rem; flex-shrink: 0; }
+  .info-box-text { font-size: 0.88rem; line-height: 1.65; color: var(--gray-dark); }
+  .info-box-text strong { color: var(--teal-dark); }
+
+  .divider {
+    height: 4px;
+    background: linear-gradient(90deg, var(--teal), var(--cyan), transparent);
+    border: none;
+    border-radius: 2px;
+    margin: 1rem 0 2.5rem;
+  }
+
+  /* ===== GRUPOS / CORES ===== */
+  .grupos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.2rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .grupo-card {
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+    transition: all 0.3s ease;
+  }
+
+  .grupo-card:hover { transform: translateY(-4px); box-shadow: 0 12px 30px rgba(0,0,0,0.12); }
+
+  .grupo-header {
+    padding: 1.2rem 1.4rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+
+  .grupo-color-dot {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem;
+    font-weight: 900;
+    color: #fff;
+  }
+
+  .grupo-header h3 { font-size: 0.95rem; font-weight: 700; color: #fff; line-height: 1.3; }
+  .grupo-header small { font-size: 0.75rem; color: rgba(255,255,255,0.75); }
+
+  .grupo-body {
+    background: #fff;
+    padding: 1.2rem 1.4rem;
+  }
+
+  .grupo-body p { font-size: 0.82rem; line-height: 1.6; color: #546E6E; margin-bottom: 0.7rem; }
+
+  .grupo-examples {
+    display: flex; flex-wrap: wrap; gap: 6px;
+  }
+
+  .tag {
+    background: var(--gray-light);
+    border-radius: 20px;
+    padding: 4px 10px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--gray-dark);
+  }
+
+  /* Group A = red */
+  .ga .grupo-header { background: #C62828; }
+  .ga .grupo-color-dot { background: #B71C1C; }
+  /* Group B = yellow */
+  .gb .grupo-header { background: #F9A825; }
+  .gb .grupo-header h3, .gb .grupo-header small { color: #333; }
+  .gb .grupo-color-dot { background: #F57F17; color: #333; }
+  /* Group C = white */
+  .gc .grupo-header { background: #78909C; }
+  .gc .grupo-color-dot { background: #546E7A; }
+  /* Group D = black */
+  .gd .grupo-header { background: #37474F; }
+  .gd .grupo-color-dot { background: #263238; }
+  /* Group E = purple */
+  .ge .grupo-header { background: #6A1B9A; }
+  .ge .grupo-color-dot { background: #4A148C; }
+
+  /* Sacolas legend */
+  .sacolas-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 0.8rem;
+    margin: 1.5rem 0;
+  }
+
+  .sacola-item {
+    border-radius: 14px;
+    padding: 1.2rem 1rem;
+    text-align: center;
+    color: #fff;
+    font-size: 0.78rem;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  .sacola-item .sacola-emoji { font-size: 2rem; display: block; margin-bottom: 8px; }
+
+  /* ===== AGULHAS ===== */
+  .agulhas-steps {
+    display: flex; flex-direction: column; gap: 1rem; margin: 1.5rem 0;
+  }
+
+  .step-item {
+    display: flex; gap: 1.2rem; align-items: flex-start;
+    background: var(--gray-light);
+    border-radius: 16px;
+    padding: 1.2rem;
+    transition: all 0.2s;
+  }
+
+  .step-item:hover { background: #E0F2F1; }
+
+  .step-num {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: var(--teal);
+    color: #fff;
+    font-weight: 800;
+    font-size: 0.9rem;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .step-content h4 { font-size: 0.9rem; font-weight: 700; color: var(--teal-dark); margin-bottom: 4px; }
+  .step-content p { font-size: 0.82rem; line-height: 1.55; color: #546E6E; }
+
+  .warning-box {
+    background: #FFF8E1;
+    border: 1.5px solid #FFD54F;
+    border-radius: 14px;
+    padding: 1.2rem;
+    display: flex; gap: 0.8rem; align-items: flex-start;
+    margin: 1rem 0;
+  }
+
+  .danger-box {
+    background: #FFEBEE;
+    border: 1.5px solid #EF9A9A;
+    border-radius: 14px;
+    padding: 1.2rem;
+    display: flex; gap: 0.8rem; align-items: flex-start;
+    margin: 1rem 0;
+  }
+
+  .warning-box p, .danger-box p { font-size: 0.84rem; line-height: 1.55; }
+  .warning-box strong { color: #E65100; }
+  .danger-box strong { color: #B71C1C; }
+
+  /* ===== MEDICAMENTOS ===== */
+  .medic-flow {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin: 1.5rem 0;
+    position: relative;
+  }
+
+  .medic-flow::before {
+    content: '';
+    position: absolute;
+    left: 22px;
+    top: 30px;
+    bottom: 30px;
+    width: 3px;
+    background: linear-gradient(to bottom, var(--teal), var(--cyan));
+    border-radius: 2px;
+  }
+
+  .flow-item {
+    display: flex; gap: 1.2rem; align-items: flex-start;
+    padding: 0.8rem 0;
+    position: relative;
+  }
+
+  .flow-icon {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: var(--teal);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+    z-index: 1;
+    border: 3px solid var(--white);
+    box-shadow: 0 0 0 3px var(--teal-light);
+  }
+
+  .flow-text h4 { font-size: 0.9rem; font-weight: 700; color: var(--teal-dark); margin-bottom: 3px; }
+  .flow-text p { font-size: 0.82rem; color: #546E6E; line-height: 1.5; }
+
+  /* ===== DICAS ===== */
+  .dicas-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+  }
+
+  .dica-card {
+    border-radius: 18px;
+    padding: 1.5rem;
+    background: linear-gradient(135deg, var(--gray-light) 0%, #fff 100%);
+    border: 1px solid #CFE8E8;
+    transition: all 0.2s;
+  }
+
+  .dica-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,137,123,0.1); }
+
+  .dica-icon { font-size: 2rem; margin-bottom: 0.8rem; }
+  .dica-card h4 { font-size: 0.9rem; font-weight: 700; color: var(--teal-dark); margin-bottom: 0.4rem; }
+  .dica-card p { font-size: 0.82rem; color: #546E6E; line-height: 1.55; }
+
+  .footer-cta {
+    background: linear-gradient(135deg, var(--teal-dark), var(--teal));
+    color: #fff;
+    text-align: center;
+    padding: 3rem 2rem;
+    margin-top: 2rem;
+  }
+
+  .footer-cta h2 { font-family: 'DM Serif Display', serif; font-size: 1.8rem; margin-bottom: 0.7rem; }
+  .footer-cta p { font-size: 0.9rem; opacity: 0.8; margin-bottom: 1.5rem; font-weight: 300; }
+
+  .cta-btn {
+    background: #A7FFEB;
+    color: var(--teal-dark);
+    border: none;
+    padding: 14px 32px;
+    border-radius: 50px;
+    font-family: 'Sora', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .cta-btn:hover { background: #fff; transform: scale(1.04); }
+
+  /* ===== FLASHCARDS ===== */
+  .quiz-hero {
+    background: linear-gradient(135deg, #1A237E 0%, #283593 60%, #1565C0 100%);
+    padding: 3rem 1.5rem;
+    text-align: center;
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .quiz-hero::after {
+    content: '🧠';
+    position: absolute;
+    font-size: 12rem;
+    opacity: 0.05;
+    bottom: -2rem; left: -2rem;
+  }
+
+  .quiz-hero h1 { font-family: 'DM Serif Display', serif; font-size: clamp(1.8rem, 5vw, 3rem); margin-bottom: 0.8rem; }
+  .quiz-hero p { font-size: 0.95rem; opacity: 0.8; max-width: 460px; margin: 0 auto; font-weight: 300; }
+
+  .quiz-container {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem;
+  }
+
+  .quiz-progress-bar {
+    height: 6px;
+    background: #E0E0E0;
+    border-radius: 10px;
+    margin-bottom: 0.5rem;
+    overflow: hidden;
+  }
+
+  .quiz-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #1565C0, #00BCD4);
+    border-radius: 10px;
+    transition: width 0.4s ease;
+  }
+
+  .quiz-status {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 2rem;
+    font-size: 0.8rem;
+    color: #546E6E;
+    font-weight: 600;
+  }
+
+  /* Flashcard */
+  .flashcard-scene {
+    perspective: 1000px;
+    height: 320px;
+    margin-bottom: 1.5rem;
+    cursor: pointer;
+  }
+
+  .flashcard {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .flashcard.flipped { transform: rotateY(180deg); }
+
+  .flashcard-face {
+    position: absolute; width: 100%; height: 100%;
+    border-radius: 24px;
+    backface-visibility: hidden;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    padding: 2rem;
+    text-align: center;
+  }
+
+  .flashcard-front {
+    background: linear-gradient(135deg, #1A237E, #1565C0);
+    color: #fff;
+    box-shadow: 0 12px 40px rgba(21,101,192,0.3);
+  }
+
+  .flashcard-back {
+    background: linear-gradient(135deg, var(--teal-dark), var(--teal));
+    color: #fff;
+    transform: rotateY(180deg);
+    box-shadow: 0 12px 40px rgba(0,87,75,0.3);
+  }
+
+  .card-hint {
+    position: absolute;
+    top: 18px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0.6;
+  }
+
+  .card-icon { font-size: 2.6rem; margin-bottom: 1rem; }
+
+  .card-question {
+    font-size: clamp(1rem, 3vw, 1.25rem);
+    font-weight: 700;
+    line-height: 1.4;
+    margin-bottom: 0.5rem;
+  }
+
+  .card-sub {
+    font-size: 0.8rem;
+    opacity: 0.6;
+    margin-top: 1rem;
+  }
+
+  .card-answer {
+    font-size: clamp(0.9rem, 2.5vw, 1.05rem);
+    line-height: 1.65;
+    font-weight: 400;
+  }
+
+  .card-answer strong { font-weight: 700; color: #A7FFEB; display: block; margin-bottom: 0.5rem; font-size: 1.1em; }
+
+  .quiz-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .quiz-btn {
+    padding: 12px 28px;
+    border-radius: 50px;
+    font-family: 'Sora', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s;
+    display: flex; align-items: center; gap: 8px;
+  }
+
+  .quiz-btn-primary {
+    background: linear-gradient(135deg, #1565C0, #1E88E5);
+    color: #fff;
+    box-shadow: 0 4px 14px rgba(21,101,192,0.3);
+  }
+
+  .quiz-btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(21,101,192,0.4); }
+
+  .quiz-btn-flip {
+    background: var(--teal);
+    color: #fff;
+    box-shadow: 0 4px 14px rgba(0,137,123,0.3);
+  }
+
+  .quiz-btn-flip:hover { transform: translateY(-2px); background: var(--teal-dark); }
+
+  .quiz-btn-outline {
+    background: transparent;
+    border: 2px solid #E0E0E0;
+    color: var(--gray-dark);
+  }
+
+  .quiz-btn-outline:hover { border-color: var(--teal); color: var(--teal); }
+
+  /* Score */
+  .score-display {
+    display: flex;
+    gap: 1rem;
+    margin: 1.5rem 0;
+    justify-content: center;
+  }
+
+  .score-badge {
+    padding: 8px 20px;
+    border-radius: 30px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    display: flex; align-items: center; gap: 6px;
+  }
+
+  .score-correct { background: #E8F5E9; color: #2E7D32; }
+  .score-wrong { background: #FFEBEE; color: #C62828; }
+  .score-skip { background: #E3F2FD; color: #1565C0; }
+
+  /* Result */
+  .result-card {
+    background: linear-gradient(135deg, #1A237E, #1565C0);
+    border-radius: 24px;
+    padding: 3rem 2rem;
+    text-align: center;
+    color: #fff;
+    box-shadow: 0 16px 50px rgba(21,101,192,0.25);
+  }
+
+  .result-emoji { font-size: 4rem; margin-bottom: 1rem; }
+  .result-card h2 { font-family: 'DM Serif Display', serif; font-size: 2rem; margin-bottom: 0.8rem; }
+  .result-card p { opacity: 0.8; font-size: 0.95rem; margin-bottom: 1.5rem; font-weight: 300; }
+
+  .result-score {
+    font-size: 4rem;
+    font-weight: 800;
+    color: #A7FFEB;
+    margin: 1rem 0;
+  }
+
+  .result-score small { font-size: 1.5rem; }
+
+  .quiz-restart-btn {
+    background: #A7FFEB;
+    color: #004D40;
+    border: none;
+    padding: 14px 36px;
+    border-radius: 50px;
+    font-family: 'Sora', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-top: 1rem;
+  }
+
+  .quiz-restart-btn:hover { background: #fff; transform: scale(1.04); }
+
+  @media (max-width: 500px) {
+    .home-cards { flex-direction: column; align-items: stretch; }
+    .home-card { max-width: 100%; }
+    .flashcard-scene { height: 280px; }
+    .grupos-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== HOME ===== -->
+<div id="home" class="page active">
+  <div class="home-badge">Educação em Saúde · PGRSS</div>
+  <div class="home-logo">
+    <svg viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="26" cy="26" r="24" stroke="white" stroke-width="2.5" fill="none"/>
+      <rect x="22" y="10" width="8" height="32" rx="4" fill="white"/>
+      <rect x="10" y="22" width="32" height="8" rx="4" fill="white"/>
+    </svg>
+  </div>
+  <h1 class="home-title">Resíduos de Serviços<br>de <em>Saúde</em></h1>
+  <p class="home-subtitle">Guia completo para o manejo seguro e correto de resíduos hospitalares. Proteja-se, proteja sua equipe e o meio ambiente.</p>
+
+  <div class="home-cards">
+    <a class="home-card" onclick="showPage('cartilha')">
+      <div class="home-card-icon">📘</div>
+      <div class="home-card-title">Cartilha Digital Informativa</div>
+      <div class="home-card-desc">Aprenda sobre classificação, separação, descarte seguro e boas práticas</div>
+      <div class="home-card-arrow">→</div>
+    </a>
+    <a class="home-card" onclick="showPage('quiz')">
+      <div class="home-card-icon">🧠</div>
+      <div class="home-card-title">Teste Seus Conhecimentos</div>
+      <div class="home-card-desc">Flashcards interativos para fixar o que você aprendeu sobre RSS</div>
+      <div class="home-card-arrow">→</div>
+    </a>
+  </div>
+</div>
+
+<!-- ===== CARTILHA ===== -->
+<div id="cartilha" class="page">
+  <nav class="page-nav">
+    <button class="back-btn" onclick="showPage('home')">← Início</button>
+    <span class="nav-title">📘 Cartilha Digital</span>
+  </nav>
+
+  <div class="cartilha-hero">
+    <h1>Manejo de Resíduos Hospitalares</h1>
+    <p>Guia completo e ilustrado para profissionais de saúde sobre o correto gerenciamento dos RSS</p>
+  </div>
+
+  <!-- 1. O QUE SÃO -->
+  <div class="section">
+    <h2 class="section-title"><span>🏥</span> O que são os RSS?</h2>
+    <hr class="divider">
+    <p class="section-lead">Os <strong>Resíduos de Serviços de Saúde (RSS)</strong> são todos os materiais descartados em estabelecimentos de saúde como hospitais, clínicas, laboratórios, farmácias e consultórios. Seu descarte incorreto representa riscos sérios à saúde humana e ao meio ambiente.</p>
+
+    <div class="intro-grid">
+      <div class="intro-card">
+        <div class="intro-card-icon">⚠️</div>
+        <h3>Risco Biológico</h3>
+        <p>Contato com sangue, secreções ou fluidos corporais pode transmitir doenças como HIV, Hepatite B e C.</p>
+      </div>
+      <div class="intro-card">
+        <div class="intro-card-icon">☢️</div>
+        <h3>Risco Químico</h3>
+        <p>Medicamentos, desinfetantes e reagentes podem causar intoxicações e contaminar o solo e a água.</p>
+      </div>
+      <div class="intro-card">
+        <div class="intro-card-icon">🌍</div>
+        <h3>Risco Ambiental</h3>
+        <p>O descarte inadequado em aterros comuns ou lixo domiciliar contamina lençóis freáticos e ecossistemas.</p>
+      </div>
+      <div class="intro-card">
+        <div class="intro-card-icon">⚡</div>
+        <h3>Risco Físico</h3>
+        <p>Materiais perfurocortantes descartados incorretamente causam acidentes e ferimentos graves.</p>
+      </div>
+    </div>
+
+    <div class="info-box">
+      <div class="info-box-icon">📋</div>
+      <div class="info-box-text">
+        <strong>Base Legal:</strong> O gerenciamento dos RSS é regulamentado pela <strong>RDC ANVISA nº 222/2018</strong> e pela <strong>Resolução CONAMA nº 358/2005</strong>. Todo estabelecimento de saúde deve possuir um <strong>PGRSS</strong> (Plano de Gerenciamento de Resíduos de Serviços de Saúde).
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. CLASSIFICAÇÃO -->
+  <div class="section" style="background:var(--gray-light); border-radius: 0; max-width:100%; padding-left:0; padding-right:0;">
+  <div style="max-width:860px;margin:0 auto;padding:2.5rem 1.5rem">
+    <h2 class="section-title"><span>🗂️</span> Classificação por Grupos</h2>
+    <hr class="divider">
+    <p class="section-lead">A ANVISA classifica os RSS em <strong>5 grupos</strong>, cada um com cor e tipo de acondicionamento específicos. Conhecer cada grupo é fundamental para o descarte correto.</p>
+
+    <div class="grupos-grid">
+      <div class="grupo-card ga">
+        <div class="grupo-header">
+          <div class="grupo-color-dot" style="color:#fff; font-size:1rem;">A</div>
+          <div>
+            <h3>Grupo A — Infectantes</h3>
+            <small>Saco Branco Leitoso</small>
+          </div>
+        </div>
+        <div class="grupo-body">
+          <p>Resíduos com possível presença de agentes biológicos que, por suas características, podem apresentar risco de infecção.</p>
+          <div class="grupo-examples">
+            <span class="tag">Curativos</span><span class="tag">Luvas com sangue</span><span class="tag">Placentas</span><span class="tag">Tecidos biológicos</span><span class="tag">Culturas microbiológicas</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="grupo-card gb">
+        <div class="grupo-header">
+          <div class="grupo-color-dot" style="font-size:1rem;">B</div>
+          <div>
+            <h3>Grupo B — Químicos</h3>
+            <small>Saco Laranja (com símbolo de risco)</small>
+          </div>
+        </div>
+        <div class="grupo-body">
+          <p>Resíduos contendo substâncias químicas que podem causar danos à saúde humana e ao meio ambiente, independente de suas características.</p>
+          <div class="grupo-examples">
+            <span class="tag">Medicamentos vencidos</span><span class="tag">Reagentes</span><span class="tag">Reveladores de RX</span><span class="tag">Mercúrio</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="grupo-card gc">
+        <div class="grupo-header">
+          <div class="grupo-color-dot" style="font-size:1rem;">C</div>
+          <div>
+            <h3>Grupo C — Radioativos</h3>
+            <small>Símbolo de Radioatividade</small>
+          </div>
+        </div>
+        <div class="grupo-body">
+          <p>Materiais radioativos ou contaminados com radionuclídeos resultantes de procedimentos de medicina nuclear, radioterapia e laboratórios de análise clínica.</p>
+          <div class="grupo-examples">
+            <span class="tag">Seringas com contraste radioativo</span><span class="tag">Frascos de medicina nuclear</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="grupo-card gd">
+        <div class="grupo-header">
+          <div class="grupo-color-dot" style="font-size:1rem;">D</div>
+          <div>
+            <h3>Grupo D — Comuns</h3>
+            <small>Saco Preto (lixo comum)</small>
+          </div>
+        </div>
+        <div class="grupo-body">
+          <p>Resíduos que não apresentam risco biológico, químico ou radiológico à saúde ou ao meio ambiente — assemelhando-se aos resíduos domésticos.</p>
+          <div class="grupo-examples">
+            <span class="tag">Papel</span><span class="tag">Restos de alimento</span><span class="tag">Gesso sem contaminação</span><span class="tag">Embalagens limpas</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="grupo-card ge">
+        <div class="grupo-header">
+          <div class="grupo-color-dot" style="font-size:1rem;">E</div>
+          <div>
+            <h3>Grupo E — Perfurocortantes</h3>
+            <small>Caixas Rígidas Amarelas</small>
+          </div>
+        </div>
+        <div class="grupo-body">
+          <p>Materiais perfurocortantes ou escarificantes que podem causar cortes ou perfurações — independentemente de estarem contaminados.</p>
+          <div class="grupo-examples">
+            <span class="tag">Agulhas</span><span class="tag">Lâminas de bisturi</span><span class="tag">Lancetas</span><span class="tag">Ampolas de vidro</span><span class="tag">Seringas com agulha</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h3 style="font-size:1rem;font-weight:700;color:var(--teal-dark);margin:2rem 0 1rem;">🎨 Código de Cores dos Sacos</h3>
+    <div class="sacolas-grid">
+      <div class="sacola-item" style="background:#C62828;"><span class="sacola-emoji">🔴</span>Branco Leitoso<br><small style="opacity:.7">Grupo A</small></div>
+      <div class="sacola-item" style="background:#E65100;"><span class="sacola-emoji">🟠</span>Laranja<br><small style="opacity:.7">Grupo B</small></div>
+      <div class="sacola-item" style="background:#4E342E;"><span class="sacola-emoji">⚫</span>Preto<br><small style="opacity:.7">Grupo D</small></div>
+      <div class="sacola-item" style="background:#2E7D32;"><span class="sacola-emoji">♻️</span>Verde/Colorido<br><small style="opacity:.7">Reciclável</small></div>
+      <div class="sacola-item" style="background:#6A1B9A;"><span class="sacola-emoji">🟣</span>Caixa Rígida<br><small style="opacity:.7">Grupo E</small></div>
+    </div>
+  </div>
+  </div>
+
+  <!-- 3. AGULHAS -->
+  <div class="section">
+    <h2 class="section-title"><span>💉</span> Descarte de Agulhas e Perfurocortantes</h2>
+    <hr class="divider">
+    <p class="section-lead">Os perfurocortantes são responsáveis por <strong>grande parte dos acidentes ocupacionais</strong> em saúde. O descarte correto protege toda a equipe, incluindo os coletores de resíduos.</p>
+
+    <div class="danger-box">
+      <span style="font-size:1.5rem;">🚫</span>
+      <p><strong>NUNCA reencape agulhas!</strong> Esta é a principal causa de acidentes com perfurocortantes em serviços de saúde. Em caso absoluto de necessidade, use a técnica de uma mão (one-hand technique).</p>
+    </div>
+
+    <div class="agulhas-steps">
+      <div class="step-item">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <h4>🗂️ Identifique o material</h4>
+          <p>Agulhas, seringas com agulha, lâminas, lancetas, ampolas quebradas e qualquer objeto que possa perfurar ou cortar são classificados como Grupo E.</p>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <h4>📦 Use a Caixa de Descarte Rígida (Descarpak)</h4>
+          <p>Utilize exclusivamente a caixa amarela rígida homologada pela ANVISA (NBR 13853). Ela deve ser resistente à perfuração e não pode ser reutilizada.</p>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <h4>📏 Respeite o limite de 2/3 da capacidade</h4>
+          <p>Descarte a caixa quando atingir 2/3 de sua capacidade ou atingir a linha de "máximo". Nunca comprima o conteúdo nem tente reorganizar.</p>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">4</div>
+        <div class="step-content">
+          <h4>🔒 Feche e identifique a caixa</h4>
+          <p>Feche a tampa com o lacre definitivo, identifique com data, setor e responsável, e encaminhe ao local de armazenamento de RSS do serviço.</p>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">5</div>
+        <div class="step-content">
+          <h4>🚛 Coleta especializada</h4>
+          <p>As caixas serão recolhidas por empresa licenciada para coleta e tratamento de RSS. O destino final é a autoclave ou incineração, conforme legislação.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="warning-box">
+      <span style="font-size:1.5rem;">⚠️</span>
+      <p><strong>Acidente com perfurocortante?</strong> Lave imediatamente com água e sabão por 15 minutos. Notifique a chefia imediatamente. Dirija-se ao serviço de saúde para profilaxia pós-exposição (PEP) em até 2 horas!</p>
+    </div>
+  </div>
+
+  <!-- 4. MEDICAMENTOS -->
+  <div class="section" style="background:var(--gray-light); border-radius: 0; max-width:100%; padding-left:0; padding-right:0;">
+  <div style="max-width:860px;margin:0 auto;padding:2.5rem 1.5rem">
+    <h2 class="section-title"><span>💊</span> Caminho dos Medicamentos Vencidos</h2>
+    <hr class="divider">
+    <p class="section-lead">Medicamentos vencidos ou inutilizados são classificados no <strong>Grupo B (Químicos)</strong>. Descartá-los em pias, vasos sanitários ou lixo comum contamina o meio ambiente e a água potável.</p>
+
+    <div class="medic-flow">
+      <div class="flow-item">
+        <div class="flow-icon">🔍</div>
+        <div class="flow-text">
+          <h4>Identificação</h4>
+          <p>Verifique regularmente as datas de validade dos medicamentos em estoque. Separe imediatamente os vencidos ou com alterações de aspecto, cor ou odor.</p>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-icon">🏷️</div>
+        <div class="flow-text">
+          <h4>Segregação e Rotulagem</h4>
+          <p>Coloque em recipiente laranja identificado com o símbolo de risco químico (♦). Registre o nome, quantidade, lote e data de vencimento de cada medicamento.</p>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-icon">🏠</div>
+        <div class="flow-text">
+          <h4>Armazenamento Temporário</h4>
+          <p>Encaminhe ao abrigo de resíduos do setor, em área ventilada, coberta, com acesso restrito e identificada como "RSS Grupo B — Químicos".</p>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-icon">🚛</div>
+        <div class="flow-text">
+          <h4>Coleta Especializada</h4>
+          <p>Empresa licenciada realiza a coleta com frequência programada, emitindo Manifesto de Transporte de Resíduos (MTR) — documento obrigatório.</p>
+        </div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-icon">🔥</div>
+        <div class="flow-text">
+          <h4>Tratamento e Destinação Final</h4>
+          <p>A destinação correta é a <strong>incineração</strong> em instalação licenciada, garantindo a destruição segura sem contaminação do ambiente.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="info-box">
+      <div class="info-box-icon">🏪</div>
+      <div class="info-box-text">
+        <strong>Para o público em geral:</strong> Farmácias e drogarias são obrigadas a receber medicamentos vencidos da população pelo <strong>Programa Descarte Consciente</strong> (Logística Reversa — Decreto 10.388/2020). Nunca jogue remédios no lixo comum ou no ralo!
+      </div>
+    </div>
+  </div>
+  </div>
+
+  <!-- 5. DICAS DE SEGURANÇA -->
+  <div class="section">
+    <h2 class="section-title"><span>🛡️</span> Dicas de Segurança e Higiene</h2>
+    <hr class="divider">
+    <p class="section-lead">A segurança no manejo dos RSS começa com atitudes simples do dia a dia. Cada detalhe importa para a proteção de toda a equipe e dos pacientes.</p>
+
+    <div class="dicas-grid">
+      <div class="dica-card">
+        <div class="dica-icon">🧤</div>
+        <h4>Use Sempre o EPI Adequado</h4>
+        <p>Luvas de procedimento, avental, máscara e óculos de proteção são obrigatórios durante o manejo de RSS. Nunca manipule sem proteção.</p>
+      </div>
+      <div class="dica-card">
+        <div class="dica-icon">🚿</div>
+        <h4>Higienização das Mãos</h4>
+        <p>Lave as mãos com água e sabão (mínimo 40 segundos) ou use álcool 70% após remover as luvas e a cada manipulação de resíduos.</p>
+      </div>
+      <div class="dica-card">
+        <div class="dica-icon">🏷️</div>
+        <h4>Identificação Correta</h4>
+        <p>Todos os recipientes devem estar corretamente identificados com o símbolo de risco biológico, nome do setor, data de início do uso e responsável.</p>
+      </div>
+      <div class="dica-card">
+        <div class="dica-icon">📦</div>
+        <h4>Nunca Comprima os Sacos</h4>
+        <p>Não pressione os sacos de RSS com as mãos para "caber mais". Além de risco de perfuração, isso pode romper o saco e contaminar o ambiente.</p>
+      </div>
+      <div class="dica-card">
+        <div class="dica-icon">🕐</div>
+        <h4>Respeite a Frequência de Coleta</h4>
+        <p>O acondicionamento não deve ultrapassar 48 horas em áreas de geração (exceto resíduos do Grupo A, que devem ser coletados em 24h).</p>
+      </div>
+      <div class="dica-card">
+        <div class="dica-icon">🧹</div>
+        <h4>Limpeza dos Recipientes</h4>
+        <p>Os recipientes reutilizáveis (bombonas, coletores rígidos) devem ser higienizados com solução clorada 1% após o esvaziamento e antes da reutilização.</p>
+      </div>
+      <div class="dica-card">
+        <div class="dica-icon">🚫</div>
+        <h4>Não Misture Resíduos</h4>
+        <p>A mistura de grupos diferentes eleva a classificação de todo o material ao grupo mais perigoso presente, aumentando custos e riscos desnecessariamente.</p>
+      </div>
+      <div class="dica-card">
+        <div class="dica-icon">📚</div>
+        <h4>Treinamento Contínuo</h4>
+        <p>Todos os profissionais que geram ou manipulam RSS devem receber treinamento periódico sobre o PGRSS da instituição. Conhecimento é proteção.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-cta">
+    <h2>Pronto para testar o que aprendeu?</h2>
+    <p>Agora que você estudou a cartilha, coloque seus conhecimentos à prova com nossos flashcards interativos!</p>
+    <button class="cta-btn" onclick="showPage('quiz')">🧠 Iniciar o Teste</button>
+  </div>
+</div>
+
+<!-- ===== QUIZ ===== -->
+<div id="quiz" class="page">
+  <nav class="page-nav" style="background:#1A237E;">
+    <button class="back-btn" onclick="showPage('home')">← Início</button>
+    <span class="nav-title">🧠 Flashcards</span>
+  </nav>
+
+  <div class="quiz-hero">
+    <h1>Teste seus Conhecimentos</h1>
+    <p>Toque no cartão para revelar a resposta. Avance pelos flashcards e veja seu desempenho!</p>
+  </div>
+
+  <div class="quiz-container">
+    <div id="quiz-game">
+      <div class="quiz-progress-bar"><div class="quiz-progress-fill" id="progress-fill"></div></div>
+      <div class="quiz-status">
+        <span id="card-counter">Cartão 1 de 12</span>
+        <div class="score-display" style="margin:0;">
+          <span class="score-badge score-correct" id="score-c">✅ 0</span>
+          <span class="score-badge score-wrong" id="score-w">❌ 0</span>
+        </div>
+      </div>
+
+      <div class="flashcard-scene" id="flashcard-scene" onclick="flipCard()">
+        <div class="flashcard" id="flashcard">
+          <div class="flashcard-face flashcard-front">
+            <span class="card-hint">❓ Pergunta — toque para ver a resposta</span>
+            <div class="card-icon" id="card-icon">🏥</div>
+            <div class="card-question" id="card-question">Carregando...</div>
+            <div class="card-sub">Toque no cartão para revelar</div>
+          </div>
+          <div class="flashcard-face flashcard-back">
+            <span class="card-hint">✅ Resposta</span>
+            <div class="card-icon" id="card-icon-back">💡</div>
+            <div class="card-answer" id="card-answer">Resposta aqui</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="quiz-actions" id="quiz-actions-pre" style="margin-bottom:1rem; display:none;">
+        <button class="quiz-btn quiz-btn-flip" onclick="flipCard()">👁️ Ver Resposta</button>
+      </div>
+
+      <div class="quiz-actions" id="quiz-actions-post" style="display:none;">
+        <button class="quiz-btn quiz-btn-outline" onclick="markCard(false)">❌ Errei</button>
+        <button class="quiz-btn quiz-btn-primary" onclick="markCard(true)">✅ Acertei</button>
+        <button class="quiz-btn quiz-btn-outline" onclick="nextCard()">⏭ Pular</button>
+      </div>
+    </div>
+
+    <div id="quiz-result" style="display:none;">
+      <div class="result-card">
+        <div class="result-emoji" id="result-emoji">🎉</div>
+        <div class="result-score" id="result-score">0%</div>
+        <h2 id="result-title">Resultado Final</h2>
+        <p id="result-msg">Parabéns pela participação!</p>
+        <div class="score-display" style="justify-content:center;margin:1rem 0;">
+          <span class="score-badge score-correct" id="final-c">✅ 0 corretos</span>
+          <span class="score-badge score-wrong" id="final-w">❌ 0 erros</span>
+          <span class="score-badge score-skip" id="final-s">⏭ 0 pulados</span>
+        </div>
+        <button class="quiz-restart-btn" onclick="restartQuiz()">🔄 Refazer o Teste</button>
+        <br><br>
+        <button class="quiz-btn quiz-btn-outline" style="background:rgba(255,255,255,0.1);color:#fff;border-color:rgba(255,255,255,0.3);" onclick="showPage('cartilha')">📘 Revisar a Cartilha</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ===== NAVIGATION =====
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0, 0);
+  if (id === 'quiz') initQuiz();
+}
+
+// ===== QUIZ DATA =====
+const cards = [
+  {
+    icon: '🗂️',
+    iconBack: '📋',
+    q: 'Em quantos grupos são classificados os RSS segundo a RDC ANVISA 222/2018?',
+    a: '<strong>5 grupos (A, B, C, D e E)</strong>\nGrupo A: Infectantes | B: Químicos | C: Radioativos | D: Comuns (não perigosos) | E: Perfurocortantes'
+  },
+  {
+    icon: '🔴',
+    iconBack: '💡',
+    q: 'Qual a cor do saco utilizado para resíduos do Grupo A (infectantes)?',
+    a: '<strong>Branco Leitoso</strong>\nO saco branco leitoso identifica resíduos com risco biológico, como curativos com sangue, luvas contaminadas e materiais de isolamento.'
+  },
+  {
+    icon: '💉',
+    iconBack: '⚠️',
+    q: 'Em que Grupo se enquadram agulhas, bisturis e lancetas? Qual é o recipiente correto de descarte?',
+    a: '<strong>Grupo E — Perfurocortantes</strong>\nDevem ser descartados obrigatoriamente em caixa rígida amarela (Descarpak), respeitando o limite de 2/3 da capacidade.'
+  },
+  {
+    icon: '🚫',
+    iconBack: '🔒',
+    q: 'Por que é proibido reencapar agulhas após o uso?',
+    a: '<strong>Principal causa de acidente com perfurocortante!</strong>\nO reencape aumenta drasticamente o risco de perfuração acidental, expondo o profissional a sangue ou fluidos corporais e potencial infecção por HIV, Hepatite B/C.'
+  },
+  {
+    icon: '💊',
+    iconBack: '🔥',
+    q: 'Onde devem ir os medicamentos vencidos descartados por um hospital?',
+    a: '<strong>Grupo B (Químico) → Incineração</strong>\nAcondicionados em recipiente laranja, coletados por empresa licenciada e submetidos à incineração em instalação autorizada — nunca descartados em pia ou lixo comum!'
+  },
+  {
+    icon: '🟠',
+    iconBack: '💡',
+    q: 'Um resíduo de laboratório de análises clínicas contendo reagentes químicos deve ir para qual grupo e cor de saco?',
+    a: '<strong>Grupo B → Saco Laranja</strong>\nReagentes, reveladores, solventes e outros produtos químicos são Grupo B. O saco laranja deve ter o símbolo de risco químico (losango) afixado.'
+  },
+  {
+    icon: '🧤',
+    iconBack: '🛡️',
+    q: 'Quais EPIs são obrigatórios no manejo de resíduos infectantes (Grupo A)?',
+    a: '<strong>EPI mínimo:</strong> Luvas de procedimento ou borracha, avental impermeável, máscara cirúrgica e óculos de proteção. Em casos com risco de respingo: proteção facial completa.'
+  },
+  {
+    icon: '📦',
+    iconBack: '⏱️',
+    q: 'Qual o tempo máximo de armazenamento de resíduos do Grupo A nas áreas de geração?',
+    a: '<strong>Máximo de 24 horas</strong>\nRSS infectantes (Grupo A) não podem permanecer mais de 24h no local de geração. Os demais grupos (D) permitem até 48h, dependendo do PGRSS da instituição.'
+  },
+  {
+    icon: '♻️',
+    iconBack: '🌍',
+    q: 'Um copo plástico descartável SEM qualquer contaminação biológica ou química, usado em área administrativa do hospital, se enquadra em qual grupo?',
+    a: '<strong>Grupo D — Resíduos Comuns/Recicláveis</strong>\nMateriais sem risco biológico ou químico equivalem ao lixo doméstico. Se limpos e secos, podem ir para coleta seletiva (reciclagem) conforme programa da instituição.'
+  },
+  {
+    icon: '☢️',
+    iconBack: '🔬',
+    q: 'Quais tipos de serviços geram resíduos do Grupo C (radioativos)?',
+    a: '<strong>Medicina Nuclear, Radioterapia e laboratórios de análises com radioisótopos.</strong>\nExemplos: seringas com contraste radioativo, frascos de iodo-131, rejeitos de radioimunoensaio. Requerem controle da CNEN (Comissão Nacional de Energia Nuclear).'
+  },
+  {
+    icon: '🚨',
+    iconBack: '🩹',
+    q: 'O que fazer imediatamente após um acidente com perfurocortante contaminado?',
+    a: '<strong>1. Lave com água e sabão por 15 min\n2. Notifique chefia imediatamente\n3. Vá ao serviço de saúde em até 2h</strong>\nA Profilaxia Pós-Exposição (PEP) para HIV deve ser iniciada em até 72h, mas quanto mais rápido, maior a eficácia.'
+  },
+  {
+    icon: '📋',
+    iconBack: '🏛️',
+    q: 'O que é o PGRSS e qual obrigação legal define sua necessidade?',
+    a: '<strong>PGRSS = Plano de Gerenciamento de Resíduos de Serviços de Saúde</strong>\nObrigatório pela RDC ANVISA 222/2018 e Resolução CONAMA 358/2005. Deve descrever as ações relativas ao manejo de RSS, contemplando os aspectos referentes à geração, segregação, acondicionamento, coleta, transporte, armazenamento, tratamento e disposição final.'
+  }
+];
+
+let currentCard = 0;
+let isFlipped = false;
+let correct = 0;
+let wrong = 0;
+let skipped = 0;
+
+function initQuiz() {
+  currentCard = 0;
+  correct = 0; wrong = 0; skipped = 0;
+  isFlipped = false;
+  document.getElementById('quiz-game').style.display = 'block';
+  document.getElementById('quiz-result').style.display = 'none';
+  loadCard();
+  updateScore();
+}
+
+function loadCard() {
+  if (currentCard >= cards.length) { showResult(); return; }
+  const c = cards[currentCard];
+  document.getElementById('card-icon').textContent = c.icon;
+  document.getElementById('card-icon-back').textContent = c.iconBack;
+  document.getElementById('card-question').textContent = c.q;
+  document.getElementById('card-answer').innerHTML = '<strong>' + c.a.split('\n')[0].replace('<strong>','').replace('</strong>','') + '</strong>' + (c.a.includes('\n') ? '<br><br>' + c.a.split('\n').slice(1).join('<br>') : '');
+  isFlipped = false;
+  document.getElementById('flashcard').classList.remove('flipped');
+  document.getElementById('quiz-actions-pre').style.display = 'none';
+  document.getElementById('quiz-actions-post').style.display = 'none';
+  const progress = ((currentCard) / cards.length) * 100;
+  document.getElementById('progress-fill').style.width = progress + '%';
+  document.getElementById('card-counter').textContent = 'Cartão ' + (currentCard + 1) + ' de ' + cards.length;
+}
+
+function flipCard() {
+  if (isFlipped) return;
+  isFlipped = true;
+  document.getElementById('flashcard').classList.add('flipped');
+  setTimeout(() => {
+    document.getElementById('quiz-actions-pre').style.display = 'none';
+    document.getElementById('quiz-actions-post').style.display = 'flex';
+  }, 300);
+}
+
+function markCard(isCorrect) {
+  if (isCorrect) correct++;
+  else wrong++;
+  updateScore();
+  nextCard();
+}
+
+function nextCard() {
+  if (!isFlipped) skipped++;
+  currentCard++;
+  setTimeout(loadCard, 150);
+}
+
+function updateScore() {
+  document.getElementById('score-c').textContent = '✅ ' + correct;
+  document.getElementById('score-w').textContent = '❌ ' + wrong;
+}
+
+function showResult() {
+  document.getElementById('quiz-game').style.display = 'none';
+  document.getElementById('quiz-result').style.display = 'block';
+  const total = correct + wrong;
+  const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
+  document.getElementById('result-score').textContent = pct + '%';
+  document.getElementById('final-c').textContent = '✅ ' + correct + ' corretos';
+  document.getElementById('final-w').textContent = '❌ ' + wrong + ' erros';
+  document.getElementById('final-s').textContent = '⏭ ' + skipped + ' pulados';
+  let emoji, title, msg;
+  if (pct >= 90) { emoji='🏆'; title='Excelente!'; msg='Domínio completo! Você está preparado para lidar com RSS com segurança e competência.'; }
+  else if (pct >= 70) { emoji='🎉'; title='Muito Bom!'; msg='Ótimo desempenho! Revise os pontos onde errou para consolidar seu aprendizado.'; }
+  else if (pct >= 50) { emoji='📚'; title='Bom progresso!'; msg='Você está no caminho certo! Releia a cartilha com atenção aos grupos e cores.'; }
+  else { emoji='💪'; title='Continue estudando!'; msg='Não desanime! Revise a cartilha com calma e tente novamente. O conhecimento vem com a prática.'; }
+  document.getElementById('result-emoji').textContent = emoji;
+  document.getElementById('result-title').textContent = title;
+  document.getElementById('result-msg').textContent = msg;
+  document.getElementById('progress-fill').style.width = '100%';
+}
+
+function restartQuiz() { initQuiz(); }
+</script>
+</body>
+</html>
